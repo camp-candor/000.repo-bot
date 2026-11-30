@@ -1,6 +1,6 @@
 {
     "name": "@camp_candor/995.library",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "private": true,
     "scripts": {
         "dev": "npx tsx run.ts",

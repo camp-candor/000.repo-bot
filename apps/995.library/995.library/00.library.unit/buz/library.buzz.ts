@@ -730,7 +730,7 @@ export const flatLibrary = async (
         })
     }
 
-    // Include .astro in IGNORED_DIRS so internal build caches are never parsed
+    // Include .astro and .next in IGNORED_DIRS so internal build caches are never parsed
     const IGNORED_DIRS = new Set([
         'node_modules',
         'dist',
@@ -738,11 +738,13 @@ export const flatLibrary = async (
         '.git',
         '.wrangler',
         '.astro',
+        '.next',
         '__snapshots__',
         'public',
     ])
     const IGNORED_FILES = new Set([
         'worker-configuration.d.ts',
+        'tsconfig.tsbuildinfo',
     ])
     const CODE_EXTS = new Set([
         '.ts',
@@ -802,7 +804,11 @@ export const flatLibrary = async (
                 if (entry.name.toLowerCase() === 'readme.md') {
                     continue
                 }
-                if (IGNORED_FILES.has(entry.name.toLowerCase())) {
+                const lowerName = entry.name.toLowerCase()
+                if (
+                    IGNORED_FILES.has(lowerName) ||
+                    lowerName.endsWith('.tsbuildinfo')
+                ) {
                     continue
                 }
                 filePaths.push(path.join(dir, entry.name))
