@@ -45,14 +45,20 @@ export const filterZeroTrust = (srcPath: string): boolean => {
     return true;
 };
 
+export interface StageLibraryOptions {
+    overwriteRunTs?: boolean;
+}
+
 export const stageLibraryPayload = async (
     sourceDir: string,
     targetDir: string,
     nonce?: string,
+    options: StageLibraryOptions = {},
 ): Promise<{ stagingDir: string; parentDir: string }> => {
     const fs = require('fs-extra');
     const path = require('path');
 
+    const resolvedSource = path.resolve(sourceDir);
     const resolvedTarget = path.isAbsolute(targetDir)
         ? targetDir
         : path.resolve(process.cwd(), targetDir);
@@ -66,6 +72,19 @@ export const stageLibraryPayload = async (
             dereference: true,
             filter: filterZeroTrust,
         });
+
+        const preserveRunTs = options?.overwriteRunTs !== true;
+        const targetRunTs = path.join(resolvedTarget, 'run.ts');
+        if (
+            preserveRunTs &&
+            resolvedTarget !== resolvedSource &&
+            (await fs.pathExists(targetRunTs))
+        ) {
+            await fs.copy(targetRunTs, path.join(stagingDir, 'run.ts'), {
+                overwrite: true,
+            });
+        }
+
         return { stagingDir, parentDir };
     } catch (err: any) {
         if (await fs.pathExists(stagingDir)) {
@@ -519,6 +538,18 @@ export const progressLibrary = async (
     })
 
     try {
+        const preserveRunTs = (bal?.dat as any)?.overwriteRunTs !== true
+        const targetRunTsPath = path.join(targetDir, 'run.ts')
+        let preservedRunTs: Buffer | null = null
+
+        if (preserveRunTs && targetDir !== sourceDir) {
+            try {
+                preservedRunTs = await fs.readFile(targetRunTsPath)
+            } catch {
+                preservedRunTs = null
+            }
+        }
+
         try {
             await fs.access(targetDir)
             await fs.rm(targetDir, { recursive: true, force: true })
@@ -527,6 +558,10 @@ export const progressLibrary = async (
         }
 
         await fs.cp(sourceDir, targetDir, { recursive: true })
+
+        if (preservedRunTs !== null) {
+            await fs.writeFile(targetRunTsPath, preservedRunTs)
+        }
 
         await ste.hunt(ActCns.UPDATE_CONSOLE, {
             idx: 'cns00',
@@ -1948,7 +1983,9 @@ export const progressLibrarySaga = async (
 
         // PHASE 1: ISOLATED STAGING & ZERO-TRUST FILTRATION
         try {
-            const staged = await stageLibraryPayload(sourceDir, resolvedTarget, nonce);
+            const staged = await stageLibraryPayload(sourceDir, resolvedTarget, nonce, {
+                overwriteRunTs: Boolean((bal?.dat as any)?.overwriteRunTs),
+            });
             record.stagingDir = staged.stagingDir;
             record.state = 'STAGED';
             await writeSagaJournal(sagaJournal);

@@ -753,6 +753,73 @@ test.serial('Phase 1 Staging: cleans up partial staging directory on copy failur
     t.is(orphanedStaging.length, 0, 'No orphaned staging folders should remain after a staging error');
 });
 
+test.serial('Phase 1 Staging: preserves existing downstream run.ts while updating upstream harness files', async (t) => {
+    const sandboxDir = path.resolve(process.cwd(), 'scratch_staging_preserve_run_ts');
+    const mockSource = path.join(sandboxDir, 'source_lib');
+    const mockTarget = path.join(sandboxDir, 'downstream', 'apps', '995.library');
+
+    const upstreamRunContent = '// canonical upstream run.ts\nexport const canonical = true;\n';
+    const downstreamRunContent = '// downstream custom routes\nexport const customMenu = ["START CONTEXT SERVER"];\n';
+    const upstreamPackageJson = JSON.stringify({ name: '@camp_candor/995.library', version: '0.8.1' }, null, 2);
+    const upstreamBeeContent = 'export const harnessVersion = "0.8.1";\n';
+
+    await fs.ensureDir(path.join(mockSource, '995.library'));
+    await fs.ensureDir(path.join(mockTarget, '995.library'));
+
+    await fs.writeFile(path.join(mockSource, 'run.ts'), upstreamRunContent);
+    await fs.writeFile(path.join(mockSource, 'package.json'), upstreamPackageJson);
+    await fs.writeFile(path.join(mockSource, '995.library', 'BEE.ts'), upstreamBeeContent);
+
+    await fs.writeFile(path.join(mockTarget, 'run.ts'), downstreamRunContent);
+    await fs.writeFile(path.join(mockTarget, '995.library', 'BEE.ts'), 'export const harnessVersion = "0.7.0";\n');
+
+    t.teardown(async () => {
+        await fs.remove(sandboxDir).catch(() => {});
+    });
+
+    const { stagingDir } = await stageLibraryPayload(mockSource, mockTarget);
+
+    const stagedRunBytes = await fs.readFile(path.join(stagingDir, 'run.ts'));
+    const targetRunBytes = await fs.readFile(path.join(mockTarget, 'run.ts'));
+    t.true(stagedRunBytes.equals(targetRunBytes), 'stagingDir/run.ts must match targetDir/run.ts byte-for-byte');
+    t.is(await fs.readFile(path.join(stagingDir, '995.library', 'BEE.ts'), 'utf8'), upstreamBeeContent);
+    t.is(await fs.readFile(path.join(stagingDir, 'package.json'), 'utf8'), upstreamPackageJson);
+
+    // Verify explicit opt-in overwriteRunTs: true safety valve
+    const { stagingDir: overwriteStagingDir } = await stageLibraryPayload(mockSource, mockTarget, undefined, {
+        overwriteRunTs: true,
+    });
+    t.is(await fs.readFile(path.join(overwriteStagingDir, 'run.ts'), 'utf8'), upstreamRunContent);
+
+    await fs.remove(stagingDir);
+    await fs.remove(overwriteStagingDir);
+});
+
+test.serial('Phase 1 Staging: seeds run.ts from upstream source on fresh install when target run.ts is absent', async (t) => {
+    const sandboxDir = path.resolve(process.cwd(), 'scratch_staging_seed_run_ts');
+    const mockSource = path.join(sandboxDir, 'source_lib');
+    const mockTarget = path.join(sandboxDir, 'downstream', 'apps', '995.library');
+
+    const upstreamRunContent = '// canonical upstream run.ts seed\nexport const canonical = true;\n';
+
+    await fs.ensureDir(path.join(mockSource, '995.library'));
+    await fs.ensureDir(path.dirname(mockTarget));
+    await fs.writeFile(path.join(mockSource, 'run.ts'), upstreamRunContent);
+    await fs.writeFile(path.join(mockSource, '995.library', 'BEE.ts'), 'export const seeded = true;\n');
+
+    t.teardown(async () => {
+        await fs.remove(sandboxDir).catch(() => {});
+    });
+
+    const { stagingDir } = await stageLibraryPayload(mockSource, mockTarget);
+
+    const stagedRunBytes = await fs.readFile(path.join(stagingDir, 'run.ts'));
+    const sourceRunBytes = await fs.readFile(path.join(mockSource, 'run.ts'));
+    t.true(stagedRunBytes.equals(sourceRunBytes), 'Fresh install must seed stagingDir/run.ts from sourceDir/run.ts');
+
+    await fs.remove(stagingDir);
+});
+
 
 test.serial('Phase 2 Inode Swap: atomically shifts target to backup, promotes staging, and purges backup', async (t) => {
     const sandboxDir = path.resolve(process.cwd(), 'scratch_swap_success_test');
