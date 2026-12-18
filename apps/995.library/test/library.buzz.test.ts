@@ -9,6 +9,7 @@ import * as ActLib from '../995.library/00.library.unit/library.action'
 import {
     flatLibrary,
     updateLibrary,
+    ZERO_TRUST_EXCLUDED_NAMES,
 } from '../995.library/00.library.unit/buz/library.buzz'
 
 function makeBal() {
@@ -309,5 +310,91 @@ test('auditLibrary -- routes through reducer using clone(model, true) without in
     const response = slv.firstCall.args[0]
     t.is(response.libBit.idx, 'audit-library')
 })
+
+test.serial(
+    'flatLibrary -- excludes .output, .eve, and .bin build artifacts while keeping source files',
+    async (t) => {
+        t.true(ZERO_TRUST_EXCLUDED_NAMES.has('.output'))
+        t.true(ZERO_TRUST_EXCLUDED_NAMES.has('.eve'))
+
+        const scratchRoot = path.resolve(
+            process.cwd(),
+            'scratch_test_flat_ignore_eve_output',
+        )
+        const serverDir = path.join(scratchRoot, 'apps', 'server')
+        const srcDir = path.join(serverDir, 'src')
+        const outputDir = path.join(serverDir, '.output', 'server')
+        const eveDir = path.join(serverDir, '.eve', 'builds')
+        const binDir = path.join(serverDir, '.bin')
+
+        await fs.ensureDir(path.join(scratchRoot, 'packages'))
+        await fs.ensureDir(srcDir)
+        await fs.ensureDir(outputDir)
+        await fs.ensureDir(eveDir)
+        await fs.ensureDir(binDir)
+
+        await fs.writeJson(path.join(scratchRoot, 'package.json'), {
+            name: 'test-monorepo-eve',
+            workspaces: ['apps/*', 'packages/*'],
+        })
+
+        await fs.writeFile(
+            path.join(srcDir, 'index.ts'),
+            'export const serverReady = true\n',
+        )
+        await fs.writeFile(
+            path.join(outputDir, 'bundle.mjs'),
+            'export const nitroBundle = 1\n',
+        )
+        await fs.writeFile(
+            path.join(eveDir, 'chunk.mjs'),
+            'export const eveChunk = 1\n',
+        )
+        await fs.writeFile(
+            path.join(binDir, 'cli.mjs'),
+            'export const binStub = 1\n',
+        )
+
+        t.teardown(async () => {
+            await fs.remove(scratchRoot).catch(() => {})
+        })
+
+        const bal = makeBal()
+        const originalCwd = process.cwd
+        process.cwd = () => scratchRoot
+
+        try {
+            await flatLibrary(makeModel(), bal, ste)
+        } finally {
+            process.cwd = originalCwd
+        }
+
+        t.true(bal.slv.calledOnce, 'bal.slv should be called once')
+        const result = bal.slv.firstCall.args[0]
+        const outputFilePath = path.join(scratchRoot, result.libBit.src)
+        t.true(
+            await fs.pathExists(outputFilePath),
+            'Flattened output file must exist on disk',
+        )
+
+        const content = await fs.readFile(outputFilePath, 'utf8')
+        t.true(
+            content.includes('apps/server/src/index.ts'),
+            'Normal source file must be captured',
+        )
+        t.false(
+            content.includes('.output/server/bundle.mjs'),
+            '.output/server/bundle.mjs must be excluded',
+        )
+        t.false(
+            content.includes('.eve/builds/chunk.mjs'),
+            '.eve/builds/chunk.mjs must be excluded',
+        )
+        t.false(
+            content.includes('.bin/cli.mjs'),
+            '.bin/cli.mjs must be excluded',
+        )
+    },
+)
 
 

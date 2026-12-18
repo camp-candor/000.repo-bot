@@ -1,84 +1,124 @@
 {
-  "sagaId": "saga-fs-1796501044465_pcvob",
+  "sagaId": "saga-fs-1797624317480_kf7cr",
   "sourceDir": "D:\\trellis\\995.library\\apps\\995.library",
   "status": "RUNNING",
   "targetsCompleted": [
+    "D:\\trellis\\000.alligator-dashboard\\apps\\995.library",
     "D:\\trellis\\000.artists-dashboard\\apps\\995.library",
+    "D:\\trellis\\000.beauty-dashboard\\apps\\995.library",
     "D:\\trellis\\000.cauldron-dashboard\\apps\\995.library",
     "D:\\trellis\\000.contact-bot\\apps\\995.library",
+    "D:\\trellis\\000.context-server\\apps\\995.library",
+    "D:\\trellis\\000.dashboard-mmorpg\\apps\\995.library",
     "D:\\trellis\\000.goblin-gringotts\\apps\\995.library",
     "D:\\trellis\\000.goblin-lore\\apps\\995.library",
     "D:\\trellis\\000.goblin-spatial\\apps\\995.library",
     "D:\\trellis\\000.goblin-viewport-template\\apps\\995.library",
     "D:\\trellis\\000.microservice-audio\\apps\\995.library",
+    "D:\\trellis\\000.mmorpg-dashboard\\apps\\995.library",
     "D:\\trellis\\000.render-server\\apps\\995.library"
   ],
   "targetsFailed": [],
   "backups": {
-    "D:\\trellis\\000.artists-dashboard\\apps\\995.library": "D:\\trellis\\000.artists-dashboard\\apps\\.tmp_backup_995_library_1796501045465_pglzk",
-    "D:\\trellis\\000.cauldron-dashboard\\apps\\995.library": "D:\\trellis\\000.cauldron-dashboard\\apps\\.tmp_backup_995_library_1796501046768_o4d51",
-    "D:\\trellis\\000.contact-bot\\apps\\995.library": "D:\\trellis\\000.contact-bot\\apps\\.tmp_backup_995_library_1796501047926_cwq15",
-    "D:\\trellis\\000.goblin-gringotts\\apps\\995.library": "D:\\trellis\\000.goblin-gringotts\\apps\\.tmp_backup_995_library_1796501056974_peklp",
-    "D:\\trellis\\000.goblin-lore\\apps\\995.library": "D:\\trellis\\000.goblin-lore\\apps\\.tmp_backup_995_library_1796501063025_zmpbs",
-    "D:\\trellis\\000.goblin-spatial\\apps\\995.library": "D:\\trellis\\000.goblin-spatial\\apps\\.tmp_backup_995_library_1796501072328_7irma",
-    "D:\\trellis\\000.goblin-viewport-template\\apps\\995.library": "D:\\trellis\\000.goblin-viewport-template\\apps\\.tmp_backup_995_library_1796501078596_1j7z9",
-    "D:\\trellis\\000.microservice-audio\\apps\\995.library": "D:\\trellis\\000.microservice-audio\\apps\\.tmp_backup_995_library_1796501080935_2uwp9",
-    "D:\\trellis\\000.render-server\\apps\\995.library": "D:\\trellis\\000.render-server\\apps\\.tmp_backup_995_library_1796501085129_38eo5"
+    "D:\\trellis\\000.alligator-dashboard\\apps\\995.library": "D:\\trellis\\000.alligator-dashboard\\apps\\.tmp_backup_995_library_1797624317572_dd9yw",
+    "D:\\trellis\\000.artists-dashboard\\apps\\995.library": "D:\\trellis\\000.artists-dashboard\\apps\\.tmp_backup_995_library_1797624327844_wb4bl",
+    "D:\\trellis\\000.beauty-dashboard\\apps\\995.library": "D:\\trellis\\000.beauty-dashboard\\apps\\.tmp_backup_995_library_1797624328736_cuc7e",
+    "D:\\trellis\\000.cauldron-dashboard\\apps\\995.library": "D:\\trellis\\000.cauldron-dashboard\\apps\\.tmp_backup_995_library_1797624331062_tkjsy",
+    "D:\\trellis\\000.contact-bot\\apps\\995.library": "D:\\trellis\\000.contact-bot\\apps\\.tmp_backup_995_library_1797624333969_qn2fc",
+    "D:\\trellis\\000.context-server\\apps\\995.library": "D:\\trellis\\000.context-server\\apps\\.tmp_backup_995_library_1797624338835_07owq",
+    "D:\\trellis\\000.dashboard-mmorpg\\apps\\995.library": "D:\\trellis\\000.dashboard-mmorpg\\apps\\.tmp_backup_995_library_1797624339500_fprp5",
+    "D:\\trellis\\000.goblin-gringotts\\apps\\995.library": "D:\\trellis\\000.goblin-gringotts\\apps\\.tmp_backup_995_library_1797624342898_0c61v",
+    "D:\\trellis\\000.goblin-lore\\apps\\995.library": "D:\\trellis\\000.goblin-lore\\apps\\.tmp_backup_995_library_1797624343567_yb1s8",
+    "D:\\trellis\\000.goblin-spatial\\apps\\995.library": "D:\\trellis\\000.goblin-spatial\\apps\\.tmp_backup_995_library_1797624361492_ijxce",
+    "D:\\trellis\\000.goblin-viewport-template\\apps\\995.library": "D:\\trellis\\000.goblin-viewport-template\\apps\\.tmp_backup_995_library_1797624362051_ivzzk",
+    "D:\\trellis\\000.microservice-audio\\apps\\995.library": "D:\\trellis\\000.microservice-audio\\apps\\.tmp_backup_995_library_1797624362609_kexs7",
+    "D:\\trellis\\000.mmorpg-dashboard\\apps\\995.library": "D:\\trellis\\000.mmorpg-dashboard\\apps\\.tmp_backup_995_library_1797624363125_ot7sk",
+    "D:\\trellis\\000.render-server\\apps\\995.library": "D:\\trellis\\000.render-server\\apps\\.tmp_backup_995_library_1797624372313_r4b82"
   },
   "records": {
+    "D:\\trellis\\000.alligator-dashboard\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\000.alligator-dashboard\\apps\\995.library",
+      "state": "COMPLETED",
+      "backupDir": "D:\\trellis\\000.alligator-dashboard\\apps\\.tmp_backup_995_library_1797624317572_dd9yw",
+      "stagingDir": "D:\\trellis\\000.alligator-dashboard\\apps\\.tmp_staging_995_library_1797624317572_dd9yw"
+    },
     "D:\\trellis\\000.artists-dashboard\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.artists-dashboard\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.artists-dashboard\\apps\\.tmp_backup_995_library_1796501045465_pglzk",
-      "stagingDir": "D:\\trellis\\000.artists-dashboard\\apps\\.tmp_staging_995_library_1796501045465_pglzk"
+      "backupDir": "D:\\trellis\\000.artists-dashboard\\apps\\.tmp_backup_995_library_1797624327844_wb4bl",
+      "stagingDir": "D:\\trellis\\000.artists-dashboard\\apps\\.tmp_staging_995_library_1797624327844_wb4bl"
+    },
+    "D:\\trellis\\000.beauty-dashboard\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\000.beauty-dashboard\\apps\\995.library",
+      "state": "COMPLETED",
+      "backupDir": "D:\\trellis\\000.beauty-dashboard\\apps\\.tmp_backup_995_library_1797624328736_cuc7e",
+      "stagingDir": "D:\\trellis\\000.beauty-dashboard\\apps\\.tmp_staging_995_library_1797624328736_cuc7e"
     },
     "D:\\trellis\\000.cauldron-dashboard\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.cauldron-dashboard\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.cauldron-dashboard\\apps\\.tmp_backup_995_library_1796501046768_o4d51",
-      "stagingDir": "D:\\trellis\\000.cauldron-dashboard\\apps\\.tmp_staging_995_library_1796501046768_o4d51"
+      "backupDir": "D:\\trellis\\000.cauldron-dashboard\\apps\\.tmp_backup_995_library_1797624331062_tkjsy",
+      "stagingDir": "D:\\trellis\\000.cauldron-dashboard\\apps\\.tmp_staging_995_library_1797624331062_tkjsy"
     },
     "D:\\trellis\\000.contact-bot\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.contact-bot\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.contact-bot\\apps\\.tmp_backup_995_library_1796501047926_cwq15",
-      "stagingDir": "D:\\trellis\\000.contact-bot\\apps\\.tmp_staging_995_library_1796501047926_cwq15"
+      "backupDir": "D:\\trellis\\000.contact-bot\\apps\\.tmp_backup_995_library_1797624333969_qn2fc",
+      "stagingDir": "D:\\trellis\\000.contact-bot\\apps\\.tmp_staging_995_library_1797624333969_qn2fc"
+    },
+    "D:\\trellis\\000.context-server\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\000.context-server\\apps\\995.library",
+      "state": "COMPLETED",
+      "backupDir": "D:\\trellis\\000.context-server\\apps\\.tmp_backup_995_library_1797624338835_07owq",
+      "stagingDir": "D:\\trellis\\000.context-server\\apps\\.tmp_staging_995_library_1797624338835_07owq"
+    },
+    "D:\\trellis\\000.dashboard-mmorpg\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\000.dashboard-mmorpg\\apps\\995.library",
+      "state": "COMPLETED",
+      "backupDir": "D:\\trellis\\000.dashboard-mmorpg\\apps\\.tmp_backup_995_library_1797624339500_fprp5",
+      "stagingDir": "D:\\trellis\\000.dashboard-mmorpg\\apps\\.tmp_staging_995_library_1797624339500_fprp5"
     },
     "D:\\trellis\\000.goblin-gringotts\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.goblin-gringotts\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.goblin-gringotts\\apps\\.tmp_backup_995_library_1796501056974_peklp",
-      "stagingDir": "D:\\trellis\\000.goblin-gringotts\\apps\\.tmp_staging_995_library_1796501056974_peklp"
+      "backupDir": "D:\\trellis\\000.goblin-gringotts\\apps\\.tmp_backup_995_library_1797624342898_0c61v",
+      "stagingDir": "D:\\trellis\\000.goblin-gringotts\\apps\\.tmp_staging_995_library_1797624342898_0c61v"
     },
     "D:\\trellis\\000.goblin-lore\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.goblin-lore\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.goblin-lore\\apps\\.tmp_backup_995_library_1796501063025_zmpbs",
-      "stagingDir": "D:\\trellis\\000.goblin-lore\\apps\\.tmp_staging_995_library_1796501063025_zmpbs"
+      "backupDir": "D:\\trellis\\000.goblin-lore\\apps\\.tmp_backup_995_library_1797624343567_yb1s8",
+      "stagingDir": "D:\\trellis\\000.goblin-lore\\apps\\.tmp_staging_995_library_1797624343567_yb1s8"
     },
     "D:\\trellis\\000.goblin-spatial\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.goblin-spatial\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.goblin-spatial\\apps\\.tmp_backup_995_library_1796501072328_7irma",
-      "stagingDir": "D:\\trellis\\000.goblin-spatial\\apps\\.tmp_staging_995_library_1796501072328_7irma"
+      "backupDir": "D:\\trellis\\000.goblin-spatial\\apps\\.tmp_backup_995_library_1797624361492_ijxce",
+      "stagingDir": "D:\\trellis\\000.goblin-spatial\\apps\\.tmp_staging_995_library_1797624361492_ijxce"
     },
     "D:\\trellis\\000.goblin-viewport-template\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.goblin-viewport-template\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.goblin-viewport-template\\apps\\.tmp_backup_995_library_1796501078596_1j7z9",
-      "stagingDir": "D:\\trellis\\000.goblin-viewport-template\\apps\\.tmp_staging_995_library_1796501078596_1j7z9"
+      "backupDir": "D:\\trellis\\000.goblin-viewport-template\\apps\\.tmp_backup_995_library_1797624362051_ivzzk",
+      "stagingDir": "D:\\trellis\\000.goblin-viewport-template\\apps\\.tmp_staging_995_library_1797624362051_ivzzk"
     },
     "D:\\trellis\\000.microservice-audio\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.microservice-audio\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.microservice-audio\\apps\\.tmp_backup_995_library_1796501080935_2uwp9",
-      "stagingDir": "D:\\trellis\\000.microservice-audio\\apps\\.tmp_staging_995_library_1796501080935_2uwp9"
+      "backupDir": "D:\\trellis\\000.microservice-audio\\apps\\.tmp_backup_995_library_1797624362609_kexs7",
+      "stagingDir": "D:\\trellis\\000.microservice-audio\\apps\\.tmp_staging_995_library_1797624362609_kexs7"
+    },
+    "D:\\trellis\\000.mmorpg-dashboard\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\000.mmorpg-dashboard\\apps\\995.library",
+      "state": "COMPLETED",
+      "backupDir": "D:\\trellis\\000.mmorpg-dashboard\\apps\\.tmp_backup_995_library_1797624363125_ot7sk",
+      "stagingDir": "D:\\trellis\\000.mmorpg-dashboard\\apps\\.tmp_staging_995_library_1797624363125_ot7sk"
     },
     "D:\\trellis\\000.render-server\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.render-server\\apps\\995.library",
       "state": "COMPLETED",
-      "backupDir": "D:\\trellis\\000.render-server\\apps\\.tmp_backup_995_library_1796501085129_38eo5",
-      "stagingDir": "D:\\trellis\\000.render-server\\apps\\.tmp_staging_995_library_1796501085129_38eo5"
+      "backupDir": "D:\\trellis\\000.render-server\\apps\\.tmp_backup_995_library_1797624372313_r4b82",
+      "stagingDir": "D:\\trellis\\000.render-server\\apps\\.tmp_staging_995_library_1797624372313_r4b82"
     },
     "D:\\trellis\\000.repo-bot\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.repo-bot\\apps\\995.library",
@@ -86,6 +126,10 @@
     },
     "D:\\trellis\\000.series-cauldron\\apps\\995.library": {
       "targetDir": "D:\\trellis\\000.series-cauldron\\apps\\995.library",
+      "state": "PENDING"
+    },
+    "D:\\trellis\\000.series-focus\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\000.series-focus\\apps\\995.library",
       "state": "PENDING"
     },
     "D:\\trellis\\000.series-sower-conductor\\apps\\995.library": {
@@ -120,6 +164,14 @@
       "targetDir": "D:\\trellis\\001.series-assets-audio\\apps\\995.library",
       "state": "PENDING"
     },
+    "D:\\trellis\\001.series-assets-image\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\001.series-assets-image\\apps\\995.library",
+      "state": "PENDING"
+    },
+    "D:\\trellis\\001.series-assets-motion\\apps\\995.library": {
+      "targetDir": "D:\\trellis\\001.series-assets-motion\\apps\\995.library",
+      "state": "PENDING"
+    },
     "D:\\trellis\\001.series-discovery\\apps\\995.library": {
       "targetDir": "D:\\trellis\\001.series-discovery\\apps\\995.library",
       "state": "PENDING"
@@ -137,6 +189,6 @@
       "state": "PENDING"
     }
   },
-  "createdAt": "2026-12-05T20:04:04.465Z",
-  "updatedAt": "2026-12-05T20:04:45.960Z"
+  "createdAt": "2026-12-18T20:05:17.480Z",
+  "updatedAt": "2026-12-18T20:06:12.738Z"
 }

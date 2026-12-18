@@ -27,6 +27,8 @@ export const ZERO_TRUST_EXCLUDED_NAMES = new Set([
     'dist',
     'coverage',
     '.wrangler',
+    '.output',
+    '.eve',
 ]);
 
 export const filterZeroTrust = (srcPath: string): boolean => {
@@ -136,6 +138,8 @@ export const listLibrary = (cpy: LibraryModel, bal: LibraryBit, ste: State) => {
         '$RECYCLE.BIN',
         'Config.Msi',
         'vision',
+        '.output',
+        '.eve',
     ])
 
     function hasDirectUnits(dir: string) {
@@ -730,7 +734,7 @@ export const flatLibrary = async (
         })
     }
 
-    // Include .astro and .next in IGNORED_DIRS so internal build caches are never parsed
+    // Include .astro, .next, .output, .eve, and .bin in IGNORED_DIRS so internal build caches are never parsed
     const IGNORED_DIRS = new Set([
         'node_modules',
         'dist',
@@ -739,6 +743,9 @@ export const flatLibrary = async (
         '.wrangler',
         '.astro',
         '.next',
+        '.output',
+        '.eve',
+        '.bin',
         '__snapshots__',
         'public',
     ])
